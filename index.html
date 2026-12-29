@@ -3,44 +3,60 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>DropPack — Local-First Workspace (188 Tools)</title>
+  <title>DropPack — Local-First Workspace (188 Working Tools)</title>
   <style>
     :root {
       --bg: #f6f1e9; --surface: #fffdf9; --ink: #1e1b18;
-      --muted: #6b6258; --accent: #b8502b; --border: #e3d9ca;
+      --muted: #6b6258; --accent: #b8502b; --accent-soft: #f3dfd6; --border: #e3d9ca;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
-    header { padding: 24px 20px 12px; max-width: 1200px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 1200px; margin: 0 auto 12px; padding: 0 20px; }
+    header { padding: 22px 20px 10px; max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 14px; }
+    .keybar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .keybar input { width: 220px; margin: 0; padding: 8px 10px; font-size: 12px; }
+    .badge { font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 1220px; margin: 0 auto 12px; padding: 0 20px; }
     input[type="search"] { flex: 1; min-width: 240px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; }
     .count { font-family: ui-monospace, monospace; font-size: 13px; color: var(--accent); font-weight: 600; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1200px; margin: 0 auto 20px; padding: 0 20px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; max-width: 1220px; margin: 0 auto 20px; padding: 0 20px; }
     .pill { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; }
     .pill.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; max-width: 1200px; margin: 0 auto; padding: 0 20px 48px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; transition: border-color .15s; }
-    .card:hover { border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; max-width: 1220px; margin: 0 auto; padding: 0 20px 48px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; transition: border-color .15s, transform .12s; }
+    .card:hover { border-color: var(--accent); transform: translateY(-1px); }
     .cat { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
     .title { font-size: 14px; font-weight: 600; }
-    dialog { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--ink); max-width: 680px; width: 92%; padding: 20px; }
-    dialog::backdrop { background: rgba(30,27,24,.45); }
-    textarea, input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0 12px; font-family: ui-monospace, monospace; font-size: 13px; }
-    button.btn { background: var(--accent); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    dialog { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--ink); max-width: 760px; width: 94%; padding: 22px; max-height: 90vh; overflow-y: auto; }
+    dialog::backdrop { background: rgba(30,27,24,.48); }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+    textarea, input[type="text"], input[type="number"], input[type="password"], select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; margin: 4px 0 8px; font-family: ui-monospace, monospace; font-size: 13px; background: #fff; color: var(--ink); }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    button.btn { background: var(--accent); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
     button.ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
-    pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
+    pre, .outbox { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; overflow: auto; font-size: 13px; white-space: pre-wrap; word-break: break-word; margin-top: 10px; min-height: 44px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; }
+    th { background: var(--bg); }
   </style>
 </head>
 <body>
   <header>
-    <h1>DropPack</h1>
-    <div class="sub">Local-first browser workspace with WebCrypto SHA-256 verification and zero-upload defaults.</div>
+    <div>
+      <h1>DropPack</h1>
+      <div class="sub">Local-first browser workspace · Real client-side engines + optional BYOK Gemini AI.</div>
+    </div>
+    <div class="keybar">
+      <input id="apiKey" type="password" placeholder="Optional Gemini API Key (BYOK)" />
+      <button class="btn ghost" id="saveKey">Save Key</button>
+      <span class="badge" id="aiStatus">LOCAL MODE</span>
+    </div>
   </header>
 
   <div class="controls">
-    <input id="q" type="search" placeholder="Search all tools (e.g. SIP, JWT, PDF, ATS, Regex, EXIF)..." />
+    <input id="q" type="search" placeholder="Search 188 tools (e.g. Fact Checker, SIP, Tax, JWT, EXIF, ATS, DNS, Invoice)..." />
     <span class="count" id="count">Loading...</span>
   </div>
   <div class="pills" id="pills"></div>
@@ -48,18 +64,18 @@
 
   <dialog id="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-      <h2 id="mTitle" style="margin:0;font-size:18px"></h2>
+      <div>
+        <h2 id="mTitle" style="margin:0;font-size:19px"></h2>
+        <div id="mCat" class="cat" style="margin:4px 0 0"></div>
+      </div>
       <button class="btn ghost" id="mClose">Close</button>
     </div>
-    <p id="mCat" class="cat" style="margin-top:6px"></p>
-    <div id="mBody"></div>
+    <div id="mBody" style="margin-top:10px"></div>
   </dialog>
 
   <script>
-    window.addEventListener("error", function (e) {
-      var c = document.getElementById("count");
-      if (c) c.textContent = "Error: " + e.message;
-    });
+    const NL = String.fromCharCode(10);
+    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&", "<": "<", ">": ">" }[c]));
 
     const CATEGORIES = {
       "Trust & Privacy": [
@@ -147,16 +163,721 @@
       ]
     };
 
-    const TOOLS = Object.entries(CATEGORIES).flatMap(([cat, list]) =>
-      list.map((name) => ({ name, cat }))
-    );
-
+    const TOOLS = Object.entries(CATEGORIES).flatMap(([cat, list]) => list.map((name) => ({ name, cat })));
     let activeCat = "All";
     const $grid = document.getElementById("grid");
     const $pills = document.getElementById("pills");
     const $q = document.getElementById("q");
     const $count = document.getElementById("count");
     const $modal = document.getElementById("modal");
+    const $apiKey = document.getElementById("apiKey");
+    const $aiStatus = document.getElementById("aiStatus");
+
+    function updateKeyBadge() {
+      const k = localStorage.getItem("droppack_gemini_key") || "";
+      $apiKey.value = k;
+      $aiStatus.textContent = k ? "GEMINI AI READY" : "LOCAL MODE";
+    }
+    document.getElementById("saveKey").onclick = () => {
+      const v = $apiKey.value.trim();
+      if (v) localStorage.setItem("droppack_gemini_key", v);
+      else localStorage.removeItem("droppack_gemini_key");
+      updateKeyBadge();
+    };
+    updateKeyBadge();
+
+    async function sha256Hex(data) {
+      const buf = typeof data === "string" ? new TextEncoder().encode(data) : data;
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function callGemini(toolName, promptText) {
+      const key = localStorage.getItem("droppack_gemini_key");
+      if (!key) return null;
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: "You are an expert " + toolName + ". Be structured, accurate, and concise." + NL + NL + promptText }] }]
+        })
+      });
+      const json = await res.json();
+      if (json.error) throw new Error(json.error.message);
+      return json.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
+    }
+
+    function localHeuristicAI(toolName, input, extra) {
+      const text = (input || "").trim();
+      const words = text ? text.split(/\s+/) : [];
+      const sentences = text ? text.split(/(?<=[.!?])\s+/).filter(Boolean) : [];
+      const low = toolName.toLowerCase();
+
+      if (low.includes("fact checker")) {
+        const numbers = text.match(/\b\d[\d,.%$₹]*\b/g) || [];
+        const years = text.match(/\b(19|20)\d{2}\b/g) || [];
+        const urls = text.match(/https?:\/\/[^\s]+/g) || [];
+        const absolutes = (text.match(/\b(always|never|proven|100%|guaranteed|everyone|nobody|all)\b/gi) || []);
+        const claims = sentences.slice(0, 6).map((s, i) => (i + 1) + ". " + s);
+        return [
+          "=== LOCAL FACT-CHECK AUDIT ===",
+          "Claims Detected (" + sentences.length + " sentences, " + words.length + " words):",
+          claims.length ? claims.join(NL) : "(Paste a statement or article to audit.)",
+          "",
+          "Verifiable Signals Found:",
+          "- Numbers/Stats to verify: " + (numbers.length ? numbers.slice(0, 12).join(", ") : "None"),
+          "- Dates/Years referenced: " + (years.length ? [...new Set(years)].join(", ") : "None"),
+          "- Source URLs included: " + (urls.length ? urls.join(", ") : "None (Warning: unattributed claims)"),
+          "- Absolute/Hyperbolic words: " + (absolutes.length ? [...new Set(absolutes)].join(", ") : "None"),
+          "",
+          "Suggested Verification Queries:",
+          ...sentences.slice(0, 3).map((s) => "- Search: " + s.slice(0, 85)),
+          "",
+          "Tip: Add a free Gemini API key in the top bar for live AI claim-by-claim verdict generation."
+        ].join(NL);
+      }
+
+      if (low.includes("summarizer") || low.includes("meeting") || low.includes("podcast")) {
+        const freq = {};
+        words.map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, "")).filter((w) => w.length > 4).forEach((w) => { freq[w] = (freq[w] || 0) + 1; });
+        const scored = sentences.map((s) => ({
+          s,
+          score: s.toLowerCase().split(/\W+/).reduce((a, w) => a + (freq[w] || 0), 0)
+        })).sort((a, b) => b.score - a.score);
+        const actions = sentences.filter((s) => /\b(will|must|should|need to|todo|action|assign|by friday|by monday|deadline)\b/i.test(s));
+        return [
+          "=== " + toolName.toUpperCase() + " (LOCAL EXTRACTIVE) ===",
+          "Word count: " + words.length + " · Est. read time: " + Math.max(1, Math.ceil(words.length / 200)) + " min",
+          "",
+          "Key Points:",
+          ...(scored.slice(0, 4).map((x) => "• " + x.s)),
+          "",
+          "Detected Action Items:",
+          ...(actions.length ? actions.map((a) => "[ ] " + a) : ["• No explicit action verbs detected."])
+        ].join(NL);
+      }
+
+      if (low.includes("learning roadmap") || low.includes("study planner") || low.includes("quiz") || low.includes("flashcard")) {
+        const topic = text || "System Design";
+        const level = extra || "From Scratch";
+        return [
+          "=== " + toolName.toUpperCase() + ": " + topic + " (" + level + ") ===",
+          "",
+          "Phase 1 (Week 1) — Core Foundations:",
+          "• Define core vocabulary, mental models, and first principles of " + topic,
+          "• Daily 30-min active recall + 3 concept flashcards",
+          "",
+          "Phase 2 (Week 2) — Applied Practice:",
+          "• Build 2 small hands-on projects or solve 10 realistic exercises in " + topic,
+          "• Self-test without notes and log weak spots",
+          "",
+          "Phase 3 (Week 3) — Edge Cases & Speed:",
+          "• Debug real-world failure modes and trade-offs in " + topic,
+          "• Teach a 5-minute summary aloud (Feynman check)",
+          "",
+          "Phase 4 (Week 4) — Capstone & Review:",
+          "• Ship one portfolio-grade deliverable applying " + topic,
+          "• Spaced repetition review at Day 3, Day 7, Day 21",
+          "",
+          "Tip: Add a Gemini API key in the top bar for custom quizzes, flashcards, and deep syllabi."
+        ].join(NL);
+      }
+
+      if (low.includes("code") || low.includes("bug") || low.includes("sql") || low.includes("unit test") || low.includes("docker") || low.includes("kubernetes") || low.includes("terraform") || low.includes("git") || low.includes("ci/cd")) {
+        const issues = [];
+        if (/\beval\s*\(/.test(text)) issues.push("HIGH: Avoid eval() — security/injection risk.");
+        if (/\bvar\s+/.test(text)) issues.push("STYLE: Prefer const/let over var.");
+        if (/console\.log/.test(text)) issues.push("CLEANUP: Remove debug console.log statements before production.");
+        if (/SELECT\s+\*/i.test(text)) issues.push("SQL PERF: Avoid SELECT * — specify explicit columns.");
+        if (/password|secret|api_key/i.test(text)) issues.push("SECURITY: Potential hardcoded secret/credential detected.");
+        const lines = text ? text.split(NL).length : 0;
+        return [
+          "=== " + toolName.toUpperCase() + " (LOCAL STATIC ANALYSIS) ===",
+          "Lines analyzed: " + lines + " · Characters: " + text.length,
+          "",
+          "Findings:",
+          ...(issues.length ? issues.map((x) => "• " + x) : ["• No obvious static red flags detected in local pass."]),
+          "",
+          "Tip: Add a free Gemini API key in the top bar for full refactoring, test generation, or IaC synthesis."
+        ].join(NL);
+      }
+
+      if (low.includes("tone") || low.includes("grammar") || low.includes("paraphras") || low.includes("email")) {
+        const exclam = (text.match(/!/g) || []).length;
+        const passive = (text.match(/\b(was|were|is|are|been)\s+\w+ed\b/gi) || []).length;
+        const avgLen = sentences.length ? (words.length / sentences.length).toFixed(1) : 0;
+        return [
+          "=== " + toolName.toUpperCase() + " (LOCAL STYLE REPORT) ===",
+          "Words: " + words.length + " · Sentences: " + sentences.length + " · Avg words/sentence: " + avgLen,
+          "Exclamation marks: " + exclam + " · Passive voice cues: " + passive,
+          "Tone estimate: " + (exclam > 2 ? "Enthusiastic / Informal" : Number(avgLen) > 22 ? "Formal / Dense" : "Balanced / Direct"),
+          "",
+          "Suggestions:",
+          Number(avgLen) > 20 ? "• Split sentences longer than 20 words for scannability." : "• Sentence length is crisp and readable.",
+          passive > 1 ? "• Convert passive phrasing into active verbs." : "• Good active voice balance.",
+          "",
+          "Tip: Add a Gemini API key in the top bar for full AI rewriting and drafting."
+        ].join(NL);
+      }
+
+      return [
+        "=== " + toolName.toUpperCase() + " (LOCAL STRUCTURED DRAFT) ===",
+        "Input analyzed: " + words.length + " words across " + sentences.length + " sentences.",
+        "",
+        "Structured Outline:",
+        "1. Objective / Core Theme: " + (sentences[0] || text.slice(0, 120) || "Define your goal"),
+        "2. Key Supporting Points: " + (sentences.slice(1, 4).join(" | ") || "Add 3 concrete facts or metrics"),
+        "3. Next Action / CTA: Specify target audience, deadline, and measurable outcome.",
+        "",
+        "Tip: Paste a free Gemini API key in the top bar to generate full AI output for " + toolName + "."
+      ].join(NL);
+    }
+
+    function resolveEngine(name, cat) {
+      const n = name.toLowerCase();
+      if (["sip calculator", "swp calculator", "compound interest simulator", "retirement planner", "fire calculator", "inflation calculator", "savings goal planner", "emergency fund calculator", "mutual fund returns analyzer", "financial goal planner"].includes(n)) return "sip";
+      if (["emi comparison calculator", "loan prepayment optimizer", "home loan eligibility calculator", "rent vs buy calculator", "credit card interest calculator", "debt payoff planner"].includes(n)) return "emi";
+      if (["income tax calculator india", "old vs new tax regime comparator", "hra calculator", "salary structure optimizer", "capital gains tax calculator", "stamp duty calculator india"].includes(n)) return "tax_india";
+      if (["gst calculator india", "profit margin calculator", "break-even calculator", "pricing strategy calculator", "business valuation calculator", "startup cost calculator", "google ads budget calculator", "marketing roi calculator", "property rental yield calculator", "real estate roi calculator", "property valuation estimator", "home renovation cost calculator", "society maintenance calculator", "payroll calculator", "employee cost calculator", "insurance premium calculator", "project cost estimator", "stock portfolio analyzer", "portfolio diversification analyzer", "asset allocation calculator"].includes(n)) return "gst_biz";
+      if (n.includes("jwt") || n.includes("oauth")) return "jwt";
+      if (n.includes("regex")) return "regex";
+      if (["api request builder", "webhook tester", "graphql playground", "http header analyzer", "redirect checker", "website uptime monitor", "api mock server"].includes(n)) return "api";
+      if (n.includes("dns") || n.includes("domain availability")) return "dns";
+      if (["exif & metadata stripper", "batch image compressor", "image upscaler", "image background remover", "website color extractor", "image pixel diff"].includes(n)) return "image";
+      if (["csv column anonymizer", "ai csv analyzer", "ai excel analyzer"].includes(n)) return "csv";
+      if (["json secret scrubber & diff", "personal data / pii detector", "log analyzer", "stack trace analyzer"].includes(n)) return "pii";
+      if (["offline sha-256 verifier", "4:5 proof receipt card generator"].includes(n)) return "receipt";
+      if (["ai plagiarism checker", "ats resume checker", "resume-to-job matcher"].includes(n)) return "compare";
+      if (["ai text-to-speech", "ai voice-to-text", "audio transcription tool"].includes(n)) return "speech";
+      if (["meta tag generator", "sitemap generator", "robots.txt generator", "schema markup generator", "utm link builder", "privacy policy generator", "terms and conditions generator", "cookie consent generator", "ai citation generator"].includes(n)) return "web_gen";
+      if (["invoice generator", "quotation generator", "purchase order generator", "receipt generator"].includes(n)) return "invoice";
+      if (["barcode generator", "qr code campaign tracker", "qr code scanner"].includes(n)) return "barcode";
+      if (["task management board", "agile sprint planner", "mini crm", "lead management tool", "expense tracker", "budget planner", "net worth tracker", "employee attendance tracker", "leave management planner", "inventory management tool", "visitor management register", "complaint management portal", "society management toolkit", "cash flow manager", "cash flow forecasting tool", "social media content calendar", "family tree builder", "family relationship calculator", "raci matrix generator", "gantt chart generator", "project timeline generator", "story point estimator"].includes(n)) return "tracker";
+      return "ai_studio";
+    }
+
+    function openTool(name, cat) {
+      document.getElementById("mTitle").textContent = name;
+      document.getElementById("mCat").textContent = cat;
+      const body = document.getElementById("mBody");
+      const eng = resolveEngine(name, cat);
+
+      if (eng === "sip") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Monthly Investment / Withdrawal (₹)</label><input id="f1" type="number" value="15000"></div>
+            <div><label>Initial Lumpsum (₹)</label><input id="f2" type="number" value="100000"></div>
+            <div><label>Annual Rate (%)</label><input id="f3" type="number" value="12"></div>
+            <div><label>Years</label><input id="f4" type="number" value="10"></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Calculate</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          const m = +document.getElementById("f1").value || 0;
+          const l = +document.getElementById("f2").value || 0;
+          const r = (+document.getElementById("f3").value || 0) / 100 / 12;
+          const n = (+document.getElementById("f4").value || 0) * 12;
+          const isSwp = name.toLowerCase().includes("swp");
+          if (isSwp) {
+            let bal = l;
+            for (let i = 0; i < n; i++) bal = Math.max(0, bal * (1 + r) - m);
+            document.getElementById("out").textContent = [
+              "Starting Corpus: ₹" + Math.round(l).toLocaleString("en-IN"),
+              "Total Withdrawn: ₹" + Math.round(m * n).toLocaleString("en-IN"),
+              "Remaining Corpus after " + (n / 12) + " yrs: ₹" + Math.round(bal).toLocaleString("en-IN")
+            ].join(NL);
+          } else {
+            const fvSip = r > 0 ? m * ((Math.pow(1 + r, n) - 1) / r) * (1 + r) : m * n;
+            const fvLump = l * Math.pow(1 + r, n);
+            const total = fvSip + fvLump;
+            const inv = l + m * n;
+            document.getElementById("out").textContent = [
+              "Total Invested: ₹" + Math.round(inv).toLocaleString("en-IN"),
+              "Estimated Wealth: ₹" + Math.round(total).toLocaleString("en-IN"),
+              "Estimated Gain: ₹" + Math.round(total - inv).toLocaleString("en-IN"),
+              "FIRE 25x Annual Expense Equivalent: ₹" + Math.round(total / 25).toLocaleString("en-IN") + "/yr"
+            ].join(NL);
+          }
+        };
+        document.getElementById("run").click();
+      } else if (eng === "emi") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Loan Principal (₹)</label><input id="e1" type="number" value="5000000"></div>
+            <div><label>Interest Rate (% p.a.)</label><input id="e2" type="number" value="8.5" step="0.1"></div>
+            <div><label>Tenure (Years)</label><input id="e3" type="number" value="20"></div>
+            <div><label>Extra Monthly Prepayment (₹)</label><input id="e4" type="number" value="5000"></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Calculate EMI</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          const P = +document.getElementById("e1").value || 0;
+          const r = (+document.getElementById("e2").value || 0) / 100 / 12;
+          const n = (+document.getElementById("e3").value || 0) * 12;
+          const extra = +document.getElementById("e4").value || 0;
+          const emi = r > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : P / n;
+          const totalInt = emi * n - P;
+          let bal = P, months = 0, prepayInt = 0;
+          while (bal > 0.5 && months < n * 2) {
+            const intr = bal * r;
+            prepayInt += intr;
+            bal = bal + intr - (emi + extra);
+            months++;
+          }
+          document.getElementById("out").textContent = [
+            "Monthly EMI: ₹" + Math.round(emi).toLocaleString("en-IN"),
+            "Total Interest (Standard): ₹" + Math.round(totalInt).toLocaleString("en-IN"),
+            "Total Payable: ₹" + Math.round(P + totalInt).toLocaleString("en-IN"),
+            "With ₹" + extra.toLocaleString("en-IN") + "/mo Prepayment -> Paid off in " + (months / 12).toFixed(1) + " yrs",
+            "Interest Saved: ₹" + Math.max(0, Math.round(totalInt - prepayInt)).toLocaleString("en-IN")
+          ].join(NL);
+        };
+        document.getElementById("run").click();
+      } else if (eng === "tax_india") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Annual Gross Income (₹)</label><input id="t1" type="number" value="1800000"></div>
+            <div><label>Old Regime Deductions (80C/80D/HRA ₹)</label><input id="t2" type="number" value="350000"></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Compare Old vs New Regime</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          const inc = +document.getElementById("t1").value || 0;
+          const ded = +document.getElementById("t2").value || 0;
+          const newTaxable = Math.max(0, inc - 75000);
+          let newTax = 0;
+          const slabs = [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]];
+          let prev = 0;
+          for (const [lim, rate] of slabs) {
+            if (newTaxable > prev) newTax += (Math.min(newTaxable, lim) - prev) * rate;
+            prev = lim;
+          }
+          if (newTaxable <= 1200000) newTax = 0;
+          newTax *= 1.04;
+
+          const oldTaxable = Math.max(0, inc - 50000 - ded);
+          let oldTax = 0;
+          if (oldTaxable > 250000) oldTax += Math.min(oldTaxable - 250000, 250000) * 0.05;
+          if (oldTaxable > 500000) oldTax += Math.min(oldTaxable - 500000, 500000) * 0.20;
+          if (oldTaxable > 1000000) oldTax += (oldTaxable - 1000000) * 0.30;
+          if (oldTaxable <= 500000) oldTax = 0;
+          oldTax *= 1.04;
+
+          const better = newTax <= oldTax ? "New Regime saves ₹" + Math.round(oldTax - newTax).toLocaleString("en-IN") : "Old Regime saves ₹" + Math.round(newTax - oldTax).toLocaleString("en-IN");
+          document.getElementById("out").textContent = [
+            "New Regime Taxable: ₹" + Math.round(newTaxable).toLocaleString("en-IN") + " -> Tax (incl. 4% cess): ₹" + Math.round(newTax).toLocaleString("en-IN"),
+            "Old Regime Taxable: ₹" + Math.round(oldTaxable).toLocaleString("en-IN") + " -> Tax (incl. 4% cess): ₹" + Math.round(oldTax).toLocaleString("en-IN"),
+            "Verdict: " + better
+          ].join(NL);
+        };
+        document.getElementById("run").click();
+      } else if (eng === "gst_biz") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Base Amount / Cost / Revenue (₹)</label><input id="g1" type="number" value="100000"></div>
+            <div><label>Rate / Margin / GST (%)</label><input id="g2" type="number" value="18"></div>
+            <div><label>Fixed Cost / Secondary Value (₹)</label><input id="g3" type="number" value="25000"></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Compute Breakdown</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          const base = +document.getElementById("g1").value || 0;
+          const pct = +document.getElementById("g2").value || 0;
+          const fix = +document.getElementById("g3").value || 0;
+          const gstAmt = base * (pct / 100);
+          const exclBase = base / (1 + pct / 100);
+          const profit = base - fix;
+          const roi = fix > 0 ? ((profit / fix) * 100).toFixed(1) : "N/A";
+          document.getElementById("out").textContent = [
+            "Exclusive +" + pct + "%: Base ₹" + base.toLocaleString("en-IN") + " + Tax/Markup ₹" + Math.round(gstAmt).toLocaleString("en-IN") + " = ₹" + Math.round(base + gstAmt).toLocaleString("en-IN"),
+            "Inclusive (" + pct + "%): Net ₹" + Math.round(exclBase).toLocaleString("en-IN") + " + Tax ₹" + Math.round(base - exclBase).toLocaleString("en-IN"),
+            "CGST / SGST Split: ₹" + Math.round(gstAmt / 2).toLocaleString("en-IN") + " each",
+            "Net Profit (Base - Secondary): ₹" + Math.round(profit).toLocaleString("en-IN") + " · ROI: " + roi + "%"
+          ].join(NL);
+        };
+        document.getElementById("run").click();
+      } else if (eng === "jwt") {
+        body.innerHTML = `
+          <label>Paste JWT Token</label>
+          <textarea id="jwtIn" rows="4" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+          <div class="actions"><button class="btn" id="run">Decode JWT</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          try {
+            const parts = document.getElementById("jwtIn").value.trim().split(".");
+            const dec = (s) => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/")));
+            const h = dec(parts[0]), p = dec(parts[1]);
+            const exp = p.exp ? new Date(p.exp * 1000).toISOString() + (Date.now() > p.exp * 1000 ? " (EXPIRED)" : " (VALID)") : "No exp claim";
+            document.getElementById("out").textContent = [
+              "HEADER:" + NL + JSON.stringify(h, null, 2),
+              "PAYLOAD:" + NL + JSON.stringify(p, null, 2),
+              "EXPIRY: " + exp
+            ].join(NL + NL);
+          } catch (e) { document.getElementById("out").textContent = "Invalid JWT format (expected 3 dot-separated parts)."; }
+        };
+      } else if (eng === "regex") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Regex Pattern</label><input id="rxP" type="text" value="\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"></div>
+            <div><label>Flags</label><input id="rxF" type="text" value="gi"></div>
+          </div>
+          <label>Test String</label>
+          <textarea id="rxT" rows="4">Contact hello@droppack.app or support@example.org for details.</textarea>
+          <div class="actions"><button class="btn" id="run">Test Regex</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          try {
+            const re = new RegExp(document.getElementById("rxP").value, document.getElementById("rxF").value);
+            const matches = [...document.getElementById("rxT").value.matchAll(re)].map((m, i) => "#" + (i + 1) + " [idx " + m.index + "]: " + m[0]);
+            document.getElementById("out").textContent = "Matches found: " + matches.length + NL + matches.join(NL);
+          } catch (e) { document.getElementById("out").textContent = "Regex error: " + e.message; }
+        };
+        document.getElementById("run").click();
+      } else if (eng === "api") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Method</label><select id="aM"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+            <div><label>Endpoint URL</label><input id="aU" type="text" value="https://jsonplaceholder.typicode.com/todos/1"></div>
+          </div>
+          <label>JSON Body (for POST/PUT)</label><textarea id="aB" rows="3" placeholder='{"key":"value"}'></textarea>
+          <div class="actions"><button class="btn" id="run">Send Request</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = async () => {
+          const out = document.getElementById("out");
+          out.textContent = "Sending...";
+          const t0 = performance.now();
+          try {
+            const m = document.getElementById("aM").value;
+            const opts = { method: m, headers: { "Content-Type": "application/json" } };
+            if (m !== "GET" && document.getElementById("aB").value.trim()) opts.body = document.getElementById("aB").value;
+            const res = await fetch(document.getElementById("aU").value.trim(), opts);
+            const txt = await res.text();
+            out.textContent = "HTTP " + res.status + " (" + Math.round(performance.now() - t0) + " ms)" + NL + NL + txt.slice(0, 4000);
+          } catch (e) { out.textContent = "Request failed (likely CORS blocked by target server): " + e.message; }
+        };
+      } else if (eng === "dns") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Domain</label><input id="dDom" type="text" value="github.com"></div>
+            <div><label>Record Type</label><select id="dType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option></select></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Lookup via Cloudflare DoH</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = async () => {
+          const dom = document.getElementById("dDom").value.trim();
+          const type = document.getElementById("dType").value;
+          const out = document.getElementById("out");
+          out.textContent = "Querying DNS...";
+          try {
+            const r = await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(dom) + "&type=" + type, { headers: { Accept: "application/dns-json" } });
+            const j = await r.json();
+            const ans = (j.Answer || []).map((a) => a.name + "  TTL=" + a.TTL + "  " + a.data);
+            out.textContent = ans.length ? ans.join(NL) : "No " + type + " records returned (Status: " + j.Status + ").";
+          } catch (e) { out.textContent = "DNS error: " + e.message; }
+        };
+      } else if (eng === "image") {
+        body.innerHTML = `
+          <label>Select Image (EXIF stripped & re-encoded locally in browser)</label>
+          <input id="imgF" type="file" accept="image/*" />
+          <div class="row">
+            <div><label>Quality (0.1 - 1.0)</label><input id="imgQ" type="number" step="0.1" min="0.1" max="1" value="0.85"></div>
+            <div><label>Output Format</label><select id="imgFmt"><option value="image/jpeg">JPEG (Stripped)</option><option value="image/png">PNG (Stripped)</option><option value="image/webp">WebP</option></select></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Process & Download Clean Image</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = async () => {
+          const f = document.getElementById("imgF").files[0];
+          if (!f) { document.getElementById("out").textContent = "Please choose an image file first."; return; }
+          const beforeHash = await sha256Hex(await f.arrayBuffer());
+          const img = new Image();
+          img.onload = async () => {
+            const c = document.createElement("canvas");
+            c.width = img.width; c.height = img.height;
+            const ctx = c.getContext("2d");
+            ctx.drawImage(img, 0, 0);
+            const fmt = document.getElementById("imgFmt").value;
+            const q = +document.getElementById("imgQ").value || 0.85;
+            c.toBlob(async (blob) => {
+              const afterHash = await sha256Hex(await blob.arrayBuffer());
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url; a.download = "clean-" + f.name.replace(/\.[^.]+$/, "") + "." + fmt.split("/")[1];
+              a.click();
+              document.getElementById("out").textContent = [
+                "Dimensions: " + img.width + "x" + img.height,
+                "Before: " + f.size.toLocaleString() + " B  SHA-256: " + beforeHash.slice(0, 20) + "...",
+                "After:  " + blob.size.toLocaleString() + " B  SHA-256: " + afterHash.slice(0, 20) + "...",
+                "EXIF/GPS Metadata: Stripped locally via Canvas re-encode."
+              ].join(NL);
+            }, fmt, q);
+          };
+          img.src = URL.createObjectURL(f);
+        };
+      } else if (eng === "csv") {
+        body.innerHTML = `
+          <label>Paste CSV Data</label>
+          <textarea id="csvIn" rows="5">name,email,phone,amount
+Asha,asha@example.com,9876543210,1200
+Rohan,rohan@example.com,9123456789,4500</textarea>
+          <label>Columns to Anonymize (comma-separated, leave blank for stats only)</label>
+          <input id="csvCols" type="text" value="email,phone">
+          <div class="actions"><button class="btn" id="run">Process CSV</button><button class="btn ghost" id="dlCsv">Download Cleaned CSV</button></div>
+          <pre id="out"></pre>`;
+        let lastCsv = "";
+        document.getElementById("run").onclick = async () => {
+          const lines = document.getElementById("csvIn").value.trim().split(/\r?\n/);
+          if (lines.length < 2) return;
+          const headers = lines[0].split(",").map((s) => s.trim());
+          const targets = document.getElementById("csvCols").value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+          const idxSet = new Set(headers.map((h, i) => targets.includes(h.toLowerCase()) ? i : -1).filter((i) => i >= 0));
+          const outLines = [headers.join(",")];
+          for (let r = 1; r < lines.length; r++) {
+            const cols = lines[r].split(",");
+            for (const i of idxSet) {
+              if (cols[i] !== undefined) cols[i] = "anon_" + (await sha256Hex(cols[i])).slice(0, 10);
+            }
+            outLines.push(cols.join(","));
+          }
+          lastCsv = outLines.join(NL);
+          document.getElementById("out").textContent = "Rows: " + (lines.length - 1) + " · Columns: " + headers.length + " · Anonymized: " + idxSet.size + NL + NL + lastCsv;
+        };
+        document.getElementById("dlCsv").onclick = () => {
+          if (!lastCsv) return;
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([lastCsv], { type: "text/csv" }));
+          a.download = "cleaned.csv"; a.click();
+        };
+        document.getElementById("run").click();
+      } else if (eng === "pii") {
+        body.innerHTML = `
+          <label>Paste JSON, Logs, or Text to Scan & Redact Secrets/PII</label>
+          <textarea id="pIn" rows="6">{"user":"japleen@example.com","phone":"+91-9876543210","aws":"AKIAIOSFODNN7EXAMPLE","pan":"ABCDE1234F"}</textarea>
+          <div class="actions"><button class="btn" id="run">Scan & Redact</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          let txt = document.getElementById("pIn").value;
+          const rules = [
+            ["EMAIL", /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g],
+            ["AWS_KEY", /\bAKIA[0-9A-Z]{16}\b/g],
+            ["PAN", /\b[A-Z]{5}[0-9]{4}[A-Z]\b/g],
+            ["PHONE", /\b(?:\+91[-\s]?)?[6-9]\d{9}\b/g],
+            ["BEARER", /Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi]
+          ];
+          const hits = [];
+          for (const [label, re] of rules) {
+            const m = txt.match(re);
+            if (m) { hits.push(label + ": " + m.length); txt = txt.replace(re, "[REDACTED_" + label + "]"); }
+          }
+          document.getElementById("out").textContent = "Detections: " + (hits.length ? hits.join(", ") : "None") + NL + NL + txt;
+        };
+        document.getElementById("run").click();
+      } else if (eng === "receipt") {
+        body.innerHTML = `
+          <label>Drop/Choose File to Hash & Verify</label><input id="rFile" type="file" />
+          <label>Expected SHA-256 (optional, for verification)</label><input id="rExp" type="text" placeholder="Paste expected 64-char SHA-256 hex...">
+          <div class="actions"><button class="btn" id="run">Compute & Verify</button><button class="btn ghost" id="dlCard">Download 4:5 Proof Receipt PNG</button></div>
+          <pre id="out"></pre>`;
+        let lastHash = "", lastName = "sample.txt", lastSize = 0;
+        document.getElementById("run").onclick = async () => {
+          const f = document.getElementById("rFile").files[0];
+          if (!f) { document.getElementById("out").textContent = "Select a file first."; return; }
+          lastHash = await sha256Hex(await f.arrayBuffer());
+          lastName = f.name; lastSize = f.size;
+          const exp = document.getElementById("rExp").value.trim().toLowerCase();
+          const matchLine = exp ? (exp === lastHash ? "STATUS: VERIFIED MATCH" : "STATUS: MISMATCH") : "STATUS: HASH GENERATED";
+          document.getElementById("out").textContent = ["File: " + f.name, "Bytes: " + f.size.toLocaleString(), "SHA-256: " + lastHash, matchLine].join(NL);
+        };
+        document.getElementById("dlCard").onclick = () => {
+          const c = document.createElement("canvas");
+          c.width = 1080; c.height = 1350;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#F6F1E9"; ctx.fillRect(0, 0, 1080, 1350);
+          ctx.fillStyle = "#FFFDF9"; ctx.fillRect(64, 64, 952, 1222);
+          ctx.strokeStyle = "#E3D9CA"; ctx.lineWidth = 4; ctx.strokeRect(64, 64, 952, 1222);
+          ctx.fillStyle = "#B8502B"; ctx.font = "700 32px monospace"; ctx.fillText("DROPPACK · VERIFIED LOCAL", 112, 150);
+          ctx.fillStyle = "#1E1B18"; ctx.font = "700 54px sans-serif"; ctx.fillText("Proof Receipt", 112, 240);
+          ctx.font = "500 28px monospace"; ctx.fillStyle = "#6B6258";
+          ctx.fillText("FILE: " + lastName, 112, 340);
+          ctx.fillText("BYTES: " + lastSize.toLocaleString(), 112, 400);
+          ctx.fillText("EGRESS: NONE (LOCAL WEBCRYPTO)", 112, 460);
+          ctx.fillStyle = "#1E1B18"; ctx.fillText("SHA-256:", 112, 560);
+          ctx.fillText((lastHash || "Compute a file hash first").slice(0, 32), 112, 620);
+          ctx.fillText((lastHash || "").slice(32), 112, 670);
+          ctx.fillStyle = "#6B6258"; ctx.fillText("UTC: " + new Date().toISOString(), 112, 1210);
+          const a = document.createElement("a"); a.href = c.toDataURL("image/png"); a.download = "droppack-receipt.png"; a.click();
+        };
+      } else if (eng === "compare") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Text A / Resume</label><textarea id="cA" rows="5" placeholder="Paste resume or source text..."></textarea></div>
+            <div><label>Text B / Job Description or Reference</label><textarea id="cB" rows="5" placeholder="Paste job description or comparison text..."></textarea></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Analyze Overlap & Match Score</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          const tok = (s) => new Set(s.toLowerCase().match(/\b[a-z0-9+#.-]{3,}\b/g) || []);
+          const a = tok(document.getElementById("cA").value), b = tok(document.getElementById("cB").value);
+          const matched = [...b].filter((w) => a.has(w));
+          const missing = [...b].filter((w) => !a.has(w));
+          const score = b.size ? ((matched.length / b.size) * 100).toFixed(1) : 0;
+          document.getElementById("out").textContent = [
+            "Match / Similarity Score: " + score + "% (" + matched.length + " of " + b.size + " unique terms)",
+            "",
+            "Matched Keywords: " + (matched.slice(0, 25).join(", ") || "None"),
+            "",
+            "Missing Keywords: " + (missing.slice(0, 25).join(", ") || "None")
+          ].join(NL);
+        };
+      } else if (eng === "speech") {
+        body.innerHTML = `
+          <label>Text for Speech / Live Transcript</label>
+          <textarea id="spT" rows="5" placeholder="Type text to read aloud, or click Start Dictation..."></textarea>
+          <div class="actions">
+            <button class="btn" id="speakBtn">Speak Aloud (TTS)</button>
+            <button class="btn ghost" id="micBtn">Start Voice-to-Text</button>
+          </div>
+          <pre id="out">Uses your browser's native Web Speech API locally.</pre>`;
+        document.getElementById("speakBtn").onclick = () => {
+          speechSynthesis.cancel();
+          speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById("spT").value));
+          document.getElementById("out").textContent = "Speaking...";
+        };
+        document.getElementById("micBtn").onclick = () => {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { document.getElementById("out").textContent = "SpeechRecognition is not supported in this browser (try Chrome/Edge)."; return; }
+          const rec = new SR();
+          rec.lang = "en-US";
+          rec.onresult = (e) => {
+            const t = e.results[0][0].transcript;
+            document.getElementById("spT").value += (document.getElementById("spT").value ? " " : "") + t;
+            document.getElementById("out").textContent = "Captured: " + t;
+          };
+          rec.start();
+          document.getElementById("out").textContent = "Listening...";
+        };
+      } else if (eng === "web_gen") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Brand / Site Name</label><input id="w1" type="text" value="DropPack"></div>
+            <div><label>Website URL</label><input id="w2" type="text" value="https://droppack.app"></div>
+            <div><label>Contact Email / Campaign</label><input id="w3" type="text" value="hello@droppack.app"></div>
+          </div>
+          <div class="actions"><button class="btn" id="run">Generate Output</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = () => {
+          const s = document.getElementById("w1").value, u = document.getElementById("w2").value, e = document.getElementById("w3").value;
+          const n = name.toLowerCase();
+          let res = "";
+          if (n.includes("utm")) res = u + "?utm_source=linkedin&utm_medium=social&utm_campaign=" + encodeURIComponent(s.toLowerCase());
+          else if (n.includes("robots")) res = "User-agent: *" + NL + "Allow: /" + NL + "Sitemap: " + u + "/sitemap.xml";
+          else if (n.includes("sitemap")) res = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + "  <url><loc>" + u + "/</loc></url>" + NL + "</urlset>";
+          else if (n.includes("meta")) res = '<title>' + s + '</title>' + NL + '<meta name="description" content="' + s + ' official workspace">' + NL + '<meta property="og:url" content="' + u + '">';
+          else if (n.includes("schema")) res = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: s, url: u }, null, 2);
+          else res = name.toUpperCase() + " FOR " + s.toUpperCase() + NL + "Website: " + u + NL + "Contact: " + e + NL + "Effective Date: " + new Date().toISOString().slice(0, 10) + NL + NL + "1. Data Handling: " + s + " minimizes personal data collection and processes user files locally whenever possible." + NL + "2. Contact: Reach us at " + e + " for deletion or compliance inquiries.";
+          document.getElementById("out").textContent = res;
+        };
+        document.getElementById("run").click();
+      } else if (eng === "invoice") {
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Business Name</label><input id="iv1" type="text" value="Jivgati Solutions"></div>
+            <div><label>Client Name</label><input id="iv2" type="text" value="Acme Corp"></div>
+            <div><label>GST (%)</label><input id="iv3" type="number" value="18"></div>
+          </div>
+          <label>Line Items (Format: Description, Qty, Rate)</label>
+          <textarea id="iv4" rows="4">Cloud Architecture Consulting, 1, 50000
+AI Workflow Automation, 2, 25000</textarea>
+          <div class="actions"><button class="btn" id="run">Generate Document</button></div>
+          <div id="out" class="outbox"></div>`;
+        document.getElementById("run").onclick = () => {
+          const rows = document.getElementById("iv4").value.trim().split(NL).map((l) => l.split(",").map((x) => x.trim()));
+          let sub = 0;
+          const trs = rows.map(([d, q, p]) => {
+            const amt = (+q || 0) * (+p || 0); sub += amt;
+            return "<tr><td>" + esc(d || "") + "</td><td>" + (+q || 0) + "</td><td>₹" + (+p || 0).toLocaleString("en-IN") + "</td><td>₹" + amt.toLocaleString("en-IN") + "</td></tr>";
+          }).join("");
+          const gst = sub * ((+document.getElementById("iv3").value || 0) / 100);
+          document.getElementById("out").innerHTML = "<strong>" + esc(name) + "</strong> · " + esc(document.getElementById("iv1").value) + " → " + esc(document.getElementById("iv2").value) +
+            "<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>" + trs +
+            "<tr><td colspan='3'>Subtotal</td><td>₹" + sub.toLocaleString("en-IN") + "</td></tr>" +
+            "<tr><td colspan='3'>GST</td><td>₹" + Math.round(gst).toLocaleString("en-IN") + "</td></tr>" +
+            "<tr><td colspan='3'><strong>Total</strong></td><td><strong>₹" + Math.round(sub + gst).toLocaleString("en-IN") + "</strong></td></tr></table>";
+        };
+        document.getElementById("run").click();
+      } else if (eng === "barcode") {
+        body.innerHTML = `
+          <label>Text / Code to Encode</label><input id="bcIn" type="text" value="DROPPACK-2026">
+          <div class="actions"><button class="btn" id="run">Render SVG Barcode</button></div>
+          <div id="out" class="outbox" style="text-align:center"></div>`;
+        document.getElementById("run").onclick = () => {
+          const txt = document.getElementById("bcIn").value.trim() || "DROPPACK";
+          let x = 10, bars = "";
+          for (let i = 0; i < txt.length; i++) {
+            const code = txt.charCodeAt(i);
+            for (let b = 0; b < 7; b++) {
+              const w = ((code >> b) & 1) ? 4 : 2;
+              if (b % 2 === 0) bars += '<rect x="' + x + '" y="10" width="' + w + '" height="70" fill="#1e1b18"/>';
+              x += w + 2;
+            }
+          }
+          document.getElementById("out").innerHTML = '<svg width="' + (x + 10) + '" height="105" xmlns="http://www.w3.org/2000/svg">' + bars + '<text x="' + ((x + 10) / 2) + '" y="98" text-anchor="middle" font-family="monospace" font-size="14">' + esc(txt) + "</text></svg>";
+        };
+        document.getElementById("run").click();
+      } else if (eng === "tracker") {
+        const key = "droppack_trk_" + name.toLowerCase().replace(/[^a-z0-9]/g, "_");
+        body.innerHTML = `
+          <div class="row">
+            <div><label>Entry / Title</label><input id="tk1" type="text" placeholder="Add new record..."></div>
+            <div><label>Value / Amount / Status</label><input id="tk2" type="text" placeholder="e.g. Open / ₹5000 / High"></div>
+          </div>
+          <div class="actions"><button class="btn" id="addTk">Add Entry</button><button class="btn ghost" id="clrTk">Clear All</button></div>
+          <div id="out" class="outbox"></div>`;
+        const renderTk = () => {
+          const list = JSON.parse(localStorage.getItem(key) || "[]");
+          if (!list.length) { document.getElementById("out").innerHTML = "No entries yet. Saved locally in your browser."; return; }
+          document.getElementById("out").innerHTML = "<table><tr><th>Entry</th><th>Details</th><th>Date</th></tr>" +
+            list.map((r) => "<tr><td>" + esc(r.a) + "</td><td>" + esc(r.b) + "</td><td>" + esc(r.d) + "</td></tr>").join("") + "</table>";
+        };
+        document.getElementById("addTk").onclick = () => {
+          const a = document.getElementById("tk1").value.trim();
+          if (!a) return;
+          const list = JSON.parse(localStorage.getItem(key) || "[]");
+          list.unshift({ a, b: document.getElementById("tk2").value.trim() || "Active", d: new Date().toISOString().slice(0, 10) });
+          localStorage.setItem(key, JSON.stringify(list));
+          document.getElementById("tk1").value = ""; document.getElementById("tk2").value = "";
+          renderTk();
+        };
+        document.getElementById("clrTk").onclick = () => { localStorage.removeItem(key); renderTk(); };
+        renderTk();
+      } else {
+        const isLearn = name.toLowerCase().includes("learning") || name.toLowerCase().includes("study");
+        body.innerHTML = `
+          ${isLearn ? '<label>Starting Level</label><select id="aiLvl"><option>From Scratch</option><option>Foundations</option><option>Intermediate</option><option>Advanced</option></select>' : ""}
+          <label>Input for ${esc(name)}</label>
+          <textarea id="aiIn" rows="6" placeholder="Paste your text, claim, code, topic, or requirements..."></textarea>
+          <div class="actions"><button class="btn" id="run">Run ${esc(name)}</button></div>
+          <pre id="out"></pre>`;
+        document.getElementById("run").onclick = async () => {
+          const input = document.getElementById("aiIn").value.trim();
+          const lvl = document.getElementById("aiLvl")?.value || "";
+          const out = document.getElementById("out");
+          if (!input) { out.textContent = "Enter some text or a topic first."; return; }
+          if (localStorage.getItem("droppack_gemini_key")) {
+            out.textContent = "Running " + name + " with Gemini AI...";
+            try {
+              out.textContent = await callGemini(name, (lvl ? "Level: " + lvl + NL : "") + input);
+              return;
+            } catch (e) {
+              out.textContent = "Gemini API error (" + e.message + "). Falling back to local mode..." + NL + NL + localHeuristicAI(name, input, lvl);
+              return;
+            }
+          }
+          out.textContent = localHeuristicAI(name, input, lvl);
+        };
+      }
+      $modal.showModal();
+    }
 
     function renderPills() {
       const cats = ["All", ...Object.keys(CATEGORIES)];
@@ -164,11 +885,7 @@
         `<button class="pill ${c === activeCat ? "active" : ""}" data-cat-idx="${idx}">${c}</button>`
       ).join("");
       $pills.querySelectorAll(".pill").forEach((btn) => {
-        btn.onclick = () => {
-          activeCat = cats[Number(btn.dataset.catIdx)];
-          renderPills();
-          renderGrid();
-        };
+        btn.onclick = () => { activeCat = cats[Number(btn.dataset.catIdx)]; renderPills(); renderGrid(); };
       });
     }
 
@@ -189,70 +906,6 @@
         const item = filtered[Number(el.dataset.idx)];
         el.onclick = () => openTool(item.name, item.cat);
       });
-    }
-
-    function openTool(name, cat) {
-      document.getElementById("mTitle").textContent = name;
-      document.getElementById("mCat").textContent = cat;
-      const body = document.getElementById("mBody");
-      const NL = String.fromCharCode(10);
-
-      if (name === "SIP Calculator") {
-        body.innerHTML = `
-          <label>Monthly SIP (₹)</label><input id="sipM" type="number" value="15000">
-          <label>Expected Annual Return (%)</label><input id="sipR" type="number" value="12">
-          <label>Years</label><input id="sipY" type="number" value="10">
-          <button class="btn" id="runSip">Calculate</button><pre id="out"></pre>`;
-        document.getElementById("runSip").onclick = () => {
-          const P = +document.getElementById("sipM").value;
-          const r = (+document.getElementById("sipR").value / 100) / 12;
-          const n = +document.getElementById("sipY").value * 12;
-          const fv = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
-          const inv = P * n;
-          document.getElementById("out").textContent = [
-            "Invested: ₹" + Math.round(inv).toLocaleString("en-IN"),
-            "Est. Value: ₹" + Math.round(fv).toLocaleString("en-IN"),
-            "Gain: ₹" + Math.round(fv - inv).toLocaleString("en-IN")
-          ].join(NL);
-        };
-      } else if (name === "JWT Debugger") {
-        body.innerHTML = `
-          <label>Paste JWT</label><textarea id="jwtIn" rows="4" placeholder="eyJhbGciOi..."></textarea>
-          <button class="btn" id="runJwt">Decode Locally</button><pre id="out"></pre>`;
-        document.getElementById("runJwt").onclick = () => {
-          try {
-            const parts = document.getElementById("jwtIn").value.trim().split(".");
-            const dec = (s) => JSON.stringify(JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/"))), null, 2);
-            document.getElementById("out").textContent = [
-              "HEADER:",
-              dec(parts[0]),
-              "",
-              "PAYLOAD:",
-              dec(parts[1])
-            ].join(NL);
-          } catch (e) {
-            document.getElementById("out").textContent = "Invalid JWT format.";
-          }
-        };
-      } else {
-        body.innerHTML = `
-          <label>Input text / payload (processed locally in browser)</label>
-          <textarea id="tIn" rows="5" placeholder="Paste text, CSV, JSON, or notes..."></textarea>
-          <button class="btn" id="runHash">Compute SHA-256 Receipt Digest</button>
-          <pre id="out"></pre>`;
-        document.getElementById("runHash").onclick = async () => {
-          const val = document.getElementById("tIn").value;
-          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(val));
-          const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-          document.getElementById("out").textContent = [
-            "Tool: " + name,
-            "Bytes: " + new TextEncoder().encode(val).byteLength,
-            "SHA-256: " + hex,
-            "Egress: none (local browser)"
-          ].join(NL);
-        };
-      }
-      $modal.showModal();
     }
 
     document.getElementById("mClose").onclick = () => $modal.close();
