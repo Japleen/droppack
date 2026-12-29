@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>DropPack — Local-First Workspace (189+ Tools)</title>
+  <title>DropPack — Local-First Workspace (188 Tools)</title>
   <style>
     :root {
       --bg: #f6f1e9; --surface: #fffdf9; --ink: #1e1b18;
@@ -30,7 +30,7 @@
     textarea, input[type="text"], input[type="number"] { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0 12px; font-family: ui-monospace, monospace; font-size: 13px; }
     button.btn { background: var(--accent); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; }
     button.ghost { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
-    pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 12px; }
+    pre { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 12px; white-space: pre-wrap; word-break: break-word; }
   </style>
 </head>
 <body>
@@ -56,205 +56,209 @@
   </dialog>
 
   <script>
-  window.addEventListener("error", (e) => {
-    const c = document.getElementById("count");
-    if (c) c.textContent = "Error: " + e.message;
-  });
-
-  const CATEGORIES = {
-    "Trust & Privacy": [
-      "EXIF & Metadata Stripper", "CSV Column Anonymizer", "JSON Secret Scrubber & Diff",
-      "Image Pixel Diff", "Offline SHA-256 Verifier", "4:5 Proof Receipt Card Generator",
-      "Personal Data / PII Detector", "Privacy Policy Generator", "Terms and Conditions Generator",
-      "Cookie Consent Generator"
-    ],
-    "AI Docs & Writing": [
-      "AI PDF Assistant", "AI Document Summarizer", "AI Excel Analyzer", "AI CSV Analyzer",
-      "AI Contract Analyzer", "AI Email Writer", "Email Thread Summarizer", "Email Tone Checker",
-      "AI Meeting Minutes Generator", "Meeting Action Item Extractor", "AI Voice-to-Text",
-      "AI Text-to-Speech", "AI Grammar Rewriter", "AI Paraphrasing Tool", "AI Plagiarism Checker",
-      "AI Fact Checker", "AI Citation Generator", "AI Research Assistant", "AI Presentation Generator",
-      "AI Slide Designer", "AI Mind Map Generator", "AI Flowchart Generator", "AI Diagram Generator",
-      "AI Architecture Diagram Generator", "AI Infographic Generator"
-    ],
-    "Career & Learning": [
-      "AI Resume Builder", "ATS Resume Checker", "Resume-to-Job Matcher", "Cover Letter Generator",
-      "LinkedIn Profile Optimizer", "Interview Question Generator", "Interview Answer Evaluator",
-      "AI Quiz Generator", "AI Flashcard Generator", "AI Study Planner", "AI Learning Roadmap Generator"
-    ],
-    "Developer & Cloud": [
-      "AI Code Explainer", "AI Code Reviewer", "AI Code Refactoring Assistant", "AI Bug Detector",
-      "AI Unit Test Generator", "AI Test Case Generator", "AI SQL Query Generator", "SQL Query Optimizer",
-      "SQL Schema Designer", "Database ER Diagram Generator", "Database Migration Generator",
-      "API Documentation Generator", "OpenAPI/Swagger Editor", "API Mock Server", "API Request Builder",
-      "GraphQL Playground", "Webhook Tester", "JWT Debugger", "OAuth Token Inspector", "Regex Builder",
-      "JSON Schema Generator", "XML Schema Generator", "YAML Validator", "Docker Compose Generator",
-      "Dockerfile Generator", "Kubernetes YAML Generator", "Terraform Generator", "CloudFormation Generator",
-      "Git Command Generator", "GitHub Actions Generator", "CI/CD Pipeline Generator", "Log Analyzer",
-      "Stack Trace Analyzer", "Code Complexity Analyzer", "Dependency Vulnerability Checker",
-      "License Compatibility Checker"
-    ],
-    "SEO & Web": [
-      "Website SEO Auditor", "Meta Tag Generator", "Sitemap Generator", "Robots.txt Generator",
-      "Broken Link Checker", "Website Accessibility Checker", "Website Performance Analyzer",
-      "Core Web Vitals Analyzer", "Structured Data Validator", "Schema Markup Generator",
-      "Website Color Extractor", "Website Technology Detector", "Domain Availability Checker",
-      "DNS Lookup Tool", "SSL Certificate Checker", "HTTP Header Analyzer", "Redirect Checker",
-      "Website Uptime Monitor"
-    ],
-    "Finance & India Tax": [
-      "SIP Calculator", "SWP Calculator", "Mutual Fund Returns Analyzer", "Stock Portfolio Analyzer",
-      "Portfolio Diversification Analyzer", "Asset Allocation Calculator", "Retirement Planner",
-      "FIRE Calculator", "Inflation Calculator", "Compound Interest Simulator", "Loan Prepayment Optimizer",
-      "EMI Comparison Calculator", "Home Loan Eligibility Calculator", "Rent vs Buy Calculator",
-      "Income Tax Calculator India", "Old vs New Tax Regime Comparator", "GST Calculator India",
-      "Capital Gains Tax Calculator", "HRA Calculator", "Salary Structure Optimizer", "Net Worth Tracker",
-      "Expense Tracker", "Budget Planner", "Cash Flow Forecasting Tool", "Savings Goal Planner",
-      "Emergency Fund Calculator", "Credit Card Interest Calculator", "Debt Payoff Planner",
-      "Insurance Premium Calculator", "Financial Goal Planner"
-    ],
-    "Business & Ops": [
-      "Business Plan Generator", "Business Name Generator", "Business Valuation Calculator",
-      "Startup Cost Calculator", "Profit Margin Calculator", "Break-Even Calculator",
-      "Pricing Strategy Calculator", "Invoice Generator", "Quotation Generator", "Purchase Order Generator",
-      "Receipt Generator", "Cash Flow Manager", "Inventory Management Tool", "Mini CRM",
-      "Lead Management Tool", "Client Onboarding Generator", "Proposal Generator",
-      "Payment Reminder Generator", "Business Email Generator", "Employee Attendance Tracker",
-      "Payroll Calculator", "Employee Cost Calculator", "Leave Management Planner",
-      "Project Cost Estimator", "Project Timeline Generator", "Gantt Chart Generator",
-      "Task Management Board", "Agile Sprint Planner", "Story Point Estimator", "RACI Matrix Generator"
-    ],
-    "Marketing & Social": [
-      "Social Media Content Calendar", "Instagram Caption Generator", "Instagram Hashtag Researcher",
-      "LinkedIn Post Generator", "YouTube Script Generator", "YouTube Title Optimizer",
-      "Blog-to-Social Converter", "Blog Outline Generator", "SEO Blog Writer", "Ad Copy Generator",
-      "Google Ads Budget Calculator", "Marketing ROI Calculator", "UTM Link Builder",
-      "QR Code Campaign Tracker", "Brand Voice Analyzer", "Brand Kit Generator", "Marketing Funnel Builder",
-      "Customer Persona Generator", "Competitor Analysis Tool", "Product Description Generator",
-      "Product Comparison Tool"
-    ],
-    "Media, QR & Local": [
-      "Image-to-HTML Converter", "Screenshot-to-Code Converter", "Image Background Remover",
-      "Image Upscaler", "AI Image Caption Generator", "Image OCR Extractor", "Batch Image Compressor",
-      "Video Subtitle Generator", "Video Transcript Extractor", "Audio Noise Remover",
-      "Audio Transcription Tool", "Podcast Summarizer", "QR Code Scanner", "Barcode Generator"
-    ],
-    "Property & Society": [
-      "Property Rental Yield Calculator", "Real Estate ROI Calculator", "Stamp Duty Calculator India",
-      "Property Valuation Estimator", "Home Renovation Cost Calculator", "Family Tree Builder",
-      "Family Relationship Calculator", "Society Management Toolkit", "Visitor Management Register",
-      "Society Maintenance Calculator", "Complaint Management Portal"
-    ]
-  };
-
-  const TOOLS = Object.entries(CATEGORIES).flatMap(([cat, list]) =>
-    list.map((name) => ({ name, cat }))
-  );
-
-  let activeCat = "All";
-  const $grid = document.getElementById("grid");
-  const $pills = document.getElementById("pills");
-  const $q = document.getElementById("q");
-  const $count = document.getElementById("count");
-  const $modal = document.getElementById("modal");
-
-  function renderPills() {
-    const cats = ["All", ...Object.keys(CATEGORIES)];
-    $pills.innerHTML = cats.map((c) =>
-      `<button class="pill ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
-    ).join("");
-    $pills.querySelectorAll(".pill").forEach((btn) => {
-      btn.onclick = () => {
-        activeCat = btn.dataset.cat;
-        renderPills();
-        renderGrid();
-      };
+    window.addEventListener("error", function (e) {
+      var c = document.getElementById("count");
+      if (c) c.textContent = "Error: " + e.message;
     });
-  }
 
-  function renderGrid() {
-    const term = $q.value.trim().toLowerCase();
-    const filtered = TOOLS.filter((t) =>
-      (activeCat === "All" || t.cat === activeCat) &&
-      (!term || t.name.toLowerCase().includes(term) || t.cat.toLowerCase().includes(term))
+    const CATEGORIES = {
+      "Trust & Privacy": [
+        "EXIF & Metadata Stripper", "CSV Column Anonymizer", "JSON Secret Scrubber & Diff",
+        "Image Pixel Diff", "Offline SHA-256 Verifier", "4:5 Proof Receipt Card Generator",
+        "Personal Data / PII Detector", "Privacy Policy Generator", "Terms and Conditions Generator",
+        "Cookie Consent Generator"
+      ],
+      "AI Docs & Writing": [
+        "AI PDF Assistant", "AI Document Summarizer", "AI Excel Analyzer", "AI CSV Analyzer",
+        "AI Contract Analyzer", "AI Email Writer", "Email Thread Summarizer", "Email Tone Checker",
+        "AI Meeting Minutes Generator", "Meeting Action Item Extractor", "AI Voice-to-Text",
+        "AI Text-to-Speech", "AI Grammar Rewriter", "AI Paraphrasing Tool", "AI Plagiarism Checker",
+        "AI Fact Checker", "AI Citation Generator", "AI Research Assistant", "AI Presentation Generator",
+        "AI Slide Designer", "AI Mind Map Generator", "AI Flowchart Generator", "AI Diagram Generator",
+        "AI Architecture Diagram Generator", "AI Infographic Generator"
+      ],
+      "Career & Learning": [
+        "AI Resume Builder", "ATS Resume Checker", "Resume-to-Job Matcher", "Cover Letter Generator",
+        "LinkedIn Profile Optimizer", "Interview Question Generator", "Interview Answer Evaluator",
+        "AI Quiz Generator", "AI Flashcard Generator", "AI Study Planner", "AI Learning Roadmap Generator"
+      ],
+      "Developer & Cloud": [
+        "AI Code Explainer", "AI Code Reviewer", "AI Code Refactoring Assistant", "AI Bug Detector",
+        "AI Unit Test Generator", "AI Test Case Generator", "AI SQL Query Generator", "SQL Query Optimizer",
+        "SQL Schema Designer", "Database ER Diagram Generator", "Database Migration Generator",
+        "API Documentation Generator", "OpenAPI/Swagger Editor", "API Mock Server", "API Request Builder",
+        "GraphQL Playground", "Webhook Tester", "JWT Debugger", "OAuth Token Inspector", "Regex Builder",
+        "JSON Schema Generator", "XML Schema Generator", "YAML Validator", "Docker Compose Generator",
+        "Dockerfile Generator", "Kubernetes YAML Generator", "Terraform Generator", "CloudFormation Generator",
+        "Git Command Generator", "GitHub Actions Generator", "CI/CD Pipeline Generator", "Log Analyzer",
+        "Stack Trace Analyzer", "Code Complexity Analyzer", "Dependency Vulnerability Checker",
+        "License Compatibility Checker"
+      ],
+      "SEO & Web": [
+        "Website SEO Auditor", "Meta Tag Generator", "Sitemap Generator", "Robots.txt Generator",
+        "Broken Link Checker", "Website Accessibility Checker", "Website Performance Analyzer",
+        "Core Web Vitals Analyzer", "Structured Data Validator", "Schema Markup Generator",
+        "Website Color Extractor", "Website Technology Detector", "Domain Availability Checker",
+        "DNS Lookup Tool", "SSL Certificate Checker", "HTTP Header Analyzer", "Redirect Checker",
+        "Website Uptime Monitor"
+      ],
+      "Finance & India Tax": [
+        "SIP Calculator", "SWP Calculator", "Mutual Fund Returns Analyzer", "Stock Portfolio Analyzer",
+        "Portfolio Diversification Analyzer", "Asset Allocation Calculator", "Retirement Planner",
+        "FIRE Calculator", "Inflation Calculator", "Compound Interest Simulator", "Loan Prepayment Optimizer",
+        "EMI Comparison Calculator", "Home Loan Eligibility Calculator", "Rent vs Buy Calculator",
+        "Income Tax Calculator India", "Old vs New Tax Regime Comparator", "GST Calculator India",
+        "Capital Gains Tax Calculator", "HRA Calculator", "Salary Structure Optimizer", "Net Worth Tracker",
+        "Expense Tracker", "Budget Planner", "Cash Flow Forecasting Tool", "Savings Goal Planner",
+        "Emergency Fund Calculator", "Credit Card Interest Calculator", "Debt Payoff Planner",
+        "Insurance Premium Calculator", "Financial Goal Planner"
+      ],
+      "Business & Ops": [
+        "Business Plan Generator", "Business Name Generator", "Business Valuation Calculator",
+        "Startup Cost Calculator", "Profit Margin Calculator", "Break-Even Calculator",
+        "Pricing Strategy Calculator", "Invoice Generator", "Quotation Generator", "Purchase Order Generator",
+        "Receipt Generator", "Cash Flow Manager", "Inventory Management Tool", "Mini CRM",
+        "Lead Management Tool", "Client Onboarding Generator", "Proposal Generator",
+        "Payment Reminder Generator", "Business Email Generator", "Employee Attendance Tracker",
+        "Payroll Calculator", "Employee Cost Calculator", "Leave Management Planner",
+        "Project Cost Estimator", "Project Timeline Generator", "Gantt Chart Generator",
+        "Task Management Board", "Agile Sprint Planner", "Story Point Estimator", "RACI Matrix Generator"
+      ],
+      "Marketing & Social": [
+        "Social Media Content Calendar", "Instagram Caption Generator", "Instagram Hashtag Researcher",
+        "LinkedIn Post Generator", "YouTube Script Generator", "YouTube Title Optimizer",
+        "Blog-to-Social Converter", "Blog Outline Generator", "SEO Blog Writer", "Ad Copy Generator",
+        "Google Ads Budget Calculator", "Marketing ROI Calculator", "UTM Link Builder",
+        "QR Code Campaign Tracker", "Brand Voice Analyzer", "Brand Kit Generator", "Marketing Funnel Builder",
+        "Customer Persona Generator", "Competitor Analysis Tool", "Product Description Generator",
+        "Product Comparison Tool"
+      ],
+      "Media, QR & Local": [
+        "Image-to-HTML Converter", "Screenshot-to-Code Converter", "Image Background Remover",
+        "Image Upscaler", "AI Image Caption Generator", "Image OCR Extractor", "Batch Image Compressor",
+        "Video Subtitle Generator", "Video Transcript Extractor", "Audio Noise Remover",
+        "Audio Transcription Tool", "Podcast Summarizer", "QR Code Scanner", "Barcode Generator"
+      ],
+      "Property & Society": [
+        "Property Rental Yield Calculator", "Real Estate ROI Calculator", "Stamp Duty Calculator India",
+        "Property Valuation Estimator", "Home Renovation Cost Calculator", "Family Tree Builder",
+        "Family Relationship Calculator", "Society Management Toolkit", "Visitor Management Register",
+        "Society Maintenance Calculator", "Complaint Management Portal"
+      ]
+    };
+
+    const TOOLS = Object.entries(CATEGORIES).flatMap(([cat, list]) =>
+      list.map((name) => ({ name, cat }))
     );
-    $count.textContent = `Showing ${filtered.length} of ${TOOLS.length} tools`;
-    $grid.innerHTML = filtered.map((t) =>
-      `<div class="card" data-name="${t.name.replace(/"/g, """)}" data-cat="${t.cat}">
-        <div class="cat">${t.cat}</div>
-        <div class="title">${t.name}</div>
-      </div>`
-    ).join("");
-    $grid.querySelectorAll(".card").forEach((el) => {
-      el.onclick = () => openTool(el.dataset.name, el.dataset.cat);
-    });
-  }
 
-  function openTool(name, cat) {
-    document.getElementById("mTitle").textContent = name;
-    document.getElementById("mCat").textContent = cat;
-    const body = document.getElementById("mBody");
+    let activeCat = "All";
+    const $grid = document.getElementById("grid");
+    const $pills = document.getElementById("pills");
+    const $q = document.getElementById("q");
+    const $count = document.getElementById("count");
+    const $modal = document.getElementById("modal");
 
-    if (name === "SIP Calculator") {
-      body.innerHTML = `
-        <label>Monthly SIP (₹)</label><input id="sipM" type="number" value="15000">
-        <label>Expected Annual Return (%)</label><input id="sipR" type="number" value="12">
-        <label>Years</label><input id="sipY" type="number" value="10">
-        <button class="btn" id="runSip">Calculate</button><pre id="out"></pre>`;
-      document.getElementById("runSip").onclick = () => {
-        const P = +document.getElementById("sipM").value;
-        const r = (+document.getElementById("sipR").value / 100) / 12;
-        const n = +document.getElementById("sipY").value * 12;
-        const fv = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
-        const inv = P * n;
-        document.getElementById("out").textContent = [
-          "Invested: ₹" + Math.round(inv).toLocaleString("en-IN"),
-          "Est. Value: ₹" + Math.round(fv).toLocaleString("en-IN"),
-          "Gain: ₹" + Math.round(fv - inv).toLocaleString("en-IN")
-        ].join(String.fromCharCode(10));
-      };
-    } else if (name === "JWT Debugger") {
-      body.innerHTML = `
-        <label>Paste JWT</label><textarea id="jwtIn" rows="4" placeholder="eyJhbGciOi..."></textarea>
-        <button class="btn" id="runJwt">Decode Locally</button><pre id="out"></pre>`;
-      document.getElementById("runJwt").onclick = () => {
-        try {
-          const parts = document.getElementById("jwtIn").value.trim().split(".");
-          const dec = (s) => JSON.stringify(JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/"))), null, 2);
-          document.getElementById("out").textContent = [
-            "HEADER:",
-            dec(parts[0]),
-            "",
-            "PAYLOAD:",
-            dec(parts[1])
-          ].join(String.fromCharCode(10));
-        } catch (e) {
-          document.getElementById("out").textContent = "Invalid JWT format.";
-        }
-      };
-    } else {
-      body.innerHTML = `
-        <label>Input text / payload (processed locally in browser)</label>
-        <textarea id="tIn" rows="5" placeholder="Paste text, CSV, JSON, or notes..."></textarea>
-        <button class="btn" id="runHash">Compute SHA-256 Receipt Digest</button>
-        <pre id="out"></pre>`;
-      document.getElementById("runHash").onclick = async () => {
-        const val = document.getElementById("tIn").value;
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(val));
-        const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-        document.getElementById("out").textContent = [
-          "Tool: " + name,
-          "Bytes: " + new TextEncoder().encode(val).byteLength,
-          "SHA-256: " + hex,
-          "Egress: none (local browser)"
-        ].join(String.fromCharCode(10));
-      };
+    function renderPills() {
+      const cats = ["All", ...Object.keys(CATEGORIES)];
+      $pills.innerHTML = cats.map((c, idx) =>
+        `<button class="pill ${c === activeCat ? "active" : ""}" data-cat-idx="${idx}">${c}</button>`
+      ).join("");
+      $pills.querySelectorAll(".pill").forEach((btn) => {
+        btn.onclick = () => {
+          activeCat = cats[Number(btn.dataset.catIdx)];
+          renderPills();
+          renderGrid();
+        };
+      });
     }
-    $modal.showModal();
-  }
 
-  document.getElementById("mClose").onclick = () => $modal.close();
-  $q.addEventListener("input", renderGrid);
-  renderPills();
-  renderGrid();
-</script>
+    function renderGrid() {
+      const term = $q.value.trim().toLowerCase();
+      const filtered = TOOLS.filter((t) =>
+        (activeCat === "All" || t.cat === activeCat) &&
+        (!term || t.name.toLowerCase().includes(term) || t.cat.toLowerCase().includes(term))
+      );
+      $count.textContent = `Showing ${filtered.length} of ${TOOLS.length} tools`;
+      $grid.innerHTML = filtered.map((t, i) =>
+        `<div class="card" data-idx="${i}">
+          <div class="cat">${t.cat}</div>
+          <div class="title">${t.name}</div>
+        </div>`
+      ).join("");
+      $grid.querySelectorAll(".card").forEach((el) => {
+        const item = filtered[Number(el.dataset.idx)];
+        el.onclick = () => openTool(item.name, item.cat);
+      });
+    }
+
+    function openTool(name, cat) {
+      document.getElementById("mTitle").textContent = name;
+      document.getElementById("mCat").textContent = cat;
+      const body = document.getElementById("mBody");
+      const NL = String.fromCharCode(10);
+
+      if (name === "SIP Calculator") {
+        body.innerHTML = `
+          <label>Monthly SIP (₹)</label><input id="sipM" type="number" value="15000">
+          <label>Expected Annual Return (%)</label><input id="sipR" type="number" value="12">
+          <label>Years</label><input id="sipY" type="number" value="10">
+          <button class="btn" id="runSip">Calculate</button><pre id="out"></pre>`;
+        document.getElementById("runSip").onclick = () => {
+          const P = +document.getElementById("sipM").value;
+          const r = (+document.getElementById("sipR").value / 100) / 12;
+          const n = +document.getElementById("sipY").value * 12;
+          const fv = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+          const inv = P * n;
+          document.getElementById("out").textContent = [
+            "Invested: ₹" + Math.round(inv).toLocaleString("en-IN"),
+            "Est. Value: ₹" + Math.round(fv).toLocaleString("en-IN"),
+            "Gain: ₹" + Math.round(fv - inv).toLocaleString("en-IN")
+          ].join(NL);
+        };
+      } else if (name === "JWT Debugger") {
+        body.innerHTML = `
+          <label>Paste JWT</label><textarea id="jwtIn" rows="4" placeholder="eyJhbGciOi..."></textarea>
+          <button class="btn" id="runJwt">Decode Locally</button><pre id="out"></pre>`;
+        document.getElementById("runJwt").onclick = () => {
+          try {
+            const parts = document.getElementById("jwtIn").value.trim().split(".");
+            const dec = (s) => JSON.stringify(JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/"))), null, 2);
+            document.getElementById("out").textContent = [
+              "HEADER:",
+              dec(parts[0]),
+              "",
+              "PAYLOAD:",
+              dec(parts[1])
+            ].join(NL);
+          } catch (e) {
+            document.getElementById("out").textContent = "Invalid JWT format.";
+          }
+        };
+      } else {
+        body.innerHTML = `
+          <label>Input text / payload (processed locally in browser)</label>
+          <textarea id="tIn" rows="5" placeholder="Paste text, CSV, JSON, or notes..."></textarea>
+          <button class="btn" id="runHash">Compute SHA-256 Receipt Digest</button>
+          <pre id="out"></pre>`;
+        document.getElementById("runHash").onclick = async () => {
+          const val = document.getElementById("tIn").value;
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(val));
+          const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+          document.getElementById("out").textContent = [
+            "Tool: " + name,
+            "Bytes: " + new TextEncoder().encode(val).byteLength,
+            "SHA-256: " + hex,
+            "Egress: none (local browser)"
+          ].join(NL);
+        };
+      }
+      $modal.showModal();
+    }
+
+    document.getElementById("mClose").onclick = () => $modal.close();
+    $q.addEventListener("input", renderGrid);
+    renderPills();
+    renderGrid();
+  </script>
+</body>
+</html>
